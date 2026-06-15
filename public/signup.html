@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | VibeChat</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="glass-container">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <div class="input-group">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+      </div>
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Username" required>
+      </div>
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Email Address" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password (min 6 chars)" minlength="6" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+    <p class="text-center mt-3 text-muted">Already have an account? <a href="login.html">Log In</a></p>
+  </div>
+  <script src="./js/signup.js"></script>
+</body>
+</html>

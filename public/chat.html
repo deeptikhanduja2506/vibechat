@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat | VibeChat</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/chat.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="chat-area" style="width: 100%; max-width: 800px; margin: 0 auto; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color);">
+      <div class="chat-header">
+        <a href="home.html" style="color: var(--text-main); margin-right: 10px; text-decoration:none;">← Back</a>
+        <img id="chatUserImg" src="" alt="Profile" style="width: 45px; height: 45px; border-radius: 50%;">
+        <div>
+          <h3 id="chatUserName" style="margin-bottom:2px;">Loading...</h3>
+          <span id="typingIndicator" class="typing-indicator"></span>
+        </div>
+      </div>
+      
+      <div class="chat-messages" id="messageContainer"></div>
+
+      <div id="editBanner" style="display:none; background:var(--surface-hover); padding:10px 20px; font-size:0.85rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+        <span style="color:var(--text-muted)">Editing Message...</span>
+        <button type="button" id="cancelEditBtn" style="background:none; border:none; color:var(--danger); cursor:pointer;">Cancel</button>
+      </div>
+
+      <form id="chatForm" class="chat-input-container" style="position:relative;">
+        <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.docx" style="display:none;">
+        <button type="button" class="attach-btn" id="attachBtn" title="Attach File">📎</button>
+        <button type="button" class="disappear-btn" id="disappearBtn" title="Disappearing Messages (10s)">⏱️</button>
+        
+        <button type="button" id="emojiBtn" style="background:transparent; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-muted);">😀</button>
+        <div id="emojiPickerContainer" style="display:none; position:absolute; bottom:80px; left:20px; z-index:10;">
+            <emoji-picker class="dark"></emoji-picker>
+        </div>
+
+        <div id="filePreview" style="display:none; font-size:0.8rem; background:var(--surface-hover); padding:5px; border-radius:5px; margin-right:5px;"></div>
+        
+        <input type="text" id="messageInput" placeholder="Message..." autocomplete="off">
+        <button type="submit" class="send-btn">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./js/socket.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.18.1/index.js"></script>
+  <script src="./js/chat.js"></script>
+</body>
+</html>

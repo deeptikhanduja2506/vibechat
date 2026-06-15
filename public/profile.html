@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | VibeChat</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="glass-container">
+    <a href="home.html" style="color: var(--text-main); margin-bottom:15px; display:inline-block; text-decoration:none;">← Back to Home</a>
+    <h2>My Profile</h2>
+    <form id="profileForm" style="display:flex; flex-direction:column; align-items:center;">
+      <div style="position:relative; margin-bottom:20px;">
+        <img id="profilePreview" src="" alt="Profile Image" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-color);">
+        <button type="button" id="changeImgBtn" style="position:absolute; bottom:0; right:0; background:var(--primary-color); border:none; border-radius:50%; width:30px; height:30px; color:white; cursor:pointer;">📷</button>
+        <input type="file" id="imgInput" accept="image/*" style="display:none;">
+      </div>
+
+      <div class="input-group" style="width:100%">
+        <input type="text" id="usernameInput" placeholder="Username" required>
+      </div>
+      <div class="input-group" style="width:100%">
+        <input type="email" id="emailInput" placeholder="Email" disabled style="opacity:0.6; cursor:not-allowed;">
+      </div>
+
+      <div id="successMsg" style="color:var(--success); margin-bottom:10px; display:none;">Profile updated successfully!</div>
+      <button type="submit" class="btn">Save Changes</button>
+    </form>
+  </div>
+
+  <script src="./js/profile.js"></script>
+</body>
+</html>

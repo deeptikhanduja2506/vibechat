@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome | ChatApp</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="glass-container">
+    <h1>VibeChat</h1>
+    <p class="text-center text-muted" style="margin-bottom: 30px;">Connect instantly with your friends.</p>
+    <a href="login.html" class="btn">Login</a>
+    <a href="signup.html" class="btn btn-outline">Create Account</a>
+  </div>
+  <script>
+    if (localStorage.getItem('token')) {
+      window.location.href = 'home.html';
+    }
+  </script>
+</body>
+</html>

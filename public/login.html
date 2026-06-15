@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | VibeChat</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="glass-container">
+    <h2>Welcome Back</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Email Address" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+      <div id="errorMsg" style="color: var(--danger); margin-bottom: 15px;"></div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    
+    <p style="margin-top: 15px; text-align: center;">
+      <a href="#" id="openForgotBtn" style="color: var(--primary-color); font-size: 0.9rem;">Forgot Password?</a>
+    </p>
+
+    <p style="margin-top: 20px; text-align: center;">
+      Don't have an account? <a href="signup.html" style="color: var(--primary-color);">Sign Up</a>
+    </p>
+  </div>
+
+  <div id="forgotModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:100;">
+    <div style="background:var(--surface-color); padding:30px; border-radius:15px; width:90%; max-width:400px; text-align:center;">
+      <h3 style="margin-bottom:15px;">Reset Password</h3>
+      <input type="email" id="resetEmailInput" placeholder="Enter your registered email" class="input-group" style="width:100%; padding:10px; margin-bottom:15px;" required>
+      <div id="resetMsg" style="margin-bottom: 15px; font-size:0.9rem;"></div>
+      <button id="sendResetCodeBtn" class="btn" style="margin-bottom:10px;">Send Reset Code</button>
+      <button id="closeForgotBtn" class="btn btn-outline" style="margin:0;">Cancel</button>
+      
+      <div id="newPasswordSection" style="display:none; margin-top:20px; border-top:1px solid var(--border-color); padding-top:20px;">
+        <input type="text" id="resetTokenInput" placeholder="Paste Reset Code Here" class="input-group" style="width:100%; padding:10px; margin-bottom:10px;" required>
+        <input type="password" id="newPasswordInput" placeholder="New Password (min 8 char)" class="input-group" style="width:100%; padding:10px; margin-bottom:15px;" required>
+        <button id="applyNewPasswordBtn" class="btn">Save New Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/login.js"></script>
+</body>
+</html>

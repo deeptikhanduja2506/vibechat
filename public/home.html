@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | VibeChat</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/chat.css">
+</head>
+<body>
+  <div class="app-container">
+    <div class="sidebar" style="width: 100%; max-width: 500px; margin: 0 auto; border: none;">
+      <div class="sidebar-header">
+        <a href="profile.html" class="user-profile-sm" id="myProfile"></a>
+        <div style="display:flex; gap:10px;">
+          <button id="themeToggle" class="theme-toggle">🌓</button>
+          <button id="logoutBtn" class="btn btn-outline" style="width: auto; padding: 8px 16px; margin: 0;">Logout</button>
+        </div>
+      </div>
+      
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search users & groups...">
+        <button id="createGroupBtn" class="btn" style="width:auto; padding:0 15px;">+ Group</button>
+      </div>
+
+      <div class="user-list" id="userList"></div>
+    </div>
+  </div>
+
+  <!-- Create Group Modal -->
+  <div class="modal-backdrop" id="groupModal">
+    <div class="modal">
+      <h3 style="margin-bottom:15px">Create Group</h3>
+      <input type="text" id="groupNameInput" class="input-group" placeholder="Group Name" style="width:100%; padding:10px; margin-bottom:10px;">
+      <p style="margin-bottom:10px; font-size:0.9rem;">Select Users (Ctrl+Click):</p>
+      <select id="groupUsersSelect" multiple style="width:100%; height:100px; margin-bottom:15px; background:var(--bg-color); color:var(--text-main); padding:5px;"></select>
+      <div style="display:flex; gap:10px;">
+        <button id="submitGroupBtn" class="btn">Create</button>
+        <button id="closeGroupBtn" class="btn btn-outline" style="margin:0;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Group Modal (For Admin) -->
+  <div class="modal-backdrop" id="manageGroupModal">
+    <div class="modal">
+      <h3 style="margin-bottom:15px">Manage Group</h3>
+      <p style="margin-bottom:5px; font-size:0.9rem;">Participants:</p>
+      <ul id="groupParticipantsList" style="margin-bottom:15px; max-height:100px; overflow-y:auto; font-size:0.9rem; list-style:none; padding:0;"></ul>
+      
+      <p style="margin-bottom:5px; font-size:0.9rem;">Add User:</p>
+      <select id="addUserSelect" style="width:100%; padding:5px; margin-bottom:10px; background:var(--bg-color); color:var(--text-main);"></select>
+      <button id="submitAddUserBtn" class="btn btn-outline" style="margin-bottom:15px; padding:5px;">Add</button>
+      
+      <button id="closeManageGroupBtn" class="btn">Done</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./js/socket.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>
